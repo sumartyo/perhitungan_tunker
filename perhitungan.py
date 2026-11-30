@@ -197,4 +197,4 @@ st.caption(
     "Rumus: Tunker = (Hari Lama / Total Hari Star-ASN × Tunjangan Grade Lama) + "
     "(Hari Baru / Total Hari Star-ASN × Tunjangan Grade Baru)"
 )
-st.caption("© Kalkulator Tunker Proporsional — Keuangan Kanwil Ditjenpas Babel — 2026")
+st.caption("© Kalkulator Tunker Proporsional — Keuangan Kanwil Ditjenpas Babel — @2026")
