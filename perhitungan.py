@@ -37,7 +37,7 @@ data_tunjangan = {
 # ============================================
 # HEADER
 # ============================================
-st.title("💰 Kalkulator Tunker Proporsional")
+st.title("Kalkulator Tunker Proporsional - Kanwil Ditjenpas Babel")
 st.markdown("Perhitungan Tunjangan Kinerja (Tunker) secara proporsional berdasarkan grade lama dan grade baru.")
 st.divider()
 
