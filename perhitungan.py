@@ -14,30 +14,17 @@ st.set_page_config(
 # DATA TUNJANGAN KELAS JABATAN (Sheet2)
 # ============================================
 data_tunjangan = {
-    17: 33240000,
-    16: 27577500,
-    15: 19280000,
-    14: 17064000,
-    13: 10936000,
-    12: 9896000,
-    11: 8757600,
-    10: 5979200,
-    9: 5079200,
-    8: 4595150,
-    7: 3915950,
-    6: 3510400,
-    5: 3134250,
-    4: 2985000,
-    3: 2898000,
-    2: 2708250,
-    1: 2531250,
+    17: 33240000, 16: 27577500, 15: 19280000, 14: 17064000,
+    13: 10936000, 12: 9896000, 11: 8757600, 10: 5979200,
+    9: 5079200, 8: 4595150, 7: 3915950, 6: 3510400,
+    5: 3134250, 4: 2985000, 3: 2898000, 2: 2708250, 1: 2531250,
 }
 
 # ============================================
 # HEADER
 # ============================================
 st.title("💰 Kalkulator Tunker Proporsional")
-st.markdown("**Kanwil Ditjenpas Babel** — Perhitungan Tunjangan Kinerja (Tunker) secara proporsional berdasarkan grade lama dan grade baru.")
+st.markdown("**Kanwil Ditjenpas Babel** — Perhitungan Tunjangan Kinerja (Tunker) proporsional berdasarkan grade lama & baru.")
 st.divider()
 
 # ============================================
@@ -52,7 +39,7 @@ with col1:
     grade_lama = st.selectbox(
         "Pilih Nilai Grade Lama",
         options=list(data_tunjangan.keys()),
-        index=4,  # default grade 5
+        index=4,
         key="grade_lama"
     )
     nilai_grade_lama = data_tunjangan[grade_lama]
@@ -63,7 +50,7 @@ with col2:
     grade_baru = st.selectbox(
         "Pilih Nilai Grade Baru",
         options=list(data_tunjangan.keys()),
-        index=7,  # default grade 8
+        index=7,
         key="grade_baru"
     )
     nilai_grade_baru = data_tunjangan[grade_baru]
@@ -74,6 +61,8 @@ st.divider()
 # ============================================
 # INPUT HARI
 # ============================================
+st.markdown("### 📅 Input Hari (sesuai Star-ASN)")
+
 col3, col4 = st.columns(2)
 
 with col3:
@@ -83,7 +72,7 @@ with col3:
         max_value=31,
         value=2,
         step=1,
-        help="Jumlah hari pada grade lama (sesuai star-asn)"
+        help="Jumlah hari pada grade lama sesuai Star-ASN"
     )
 
 with col4:
@@ -93,70 +82,46 @@ with col4:
         max_value=31,
         value=19,
         step=1,
-        help="Jumlah hari pada grade baru (sesuai star-asn)"
+        help="Jumlah hari pada grade baru sesuai Star-ASN"
     )
 
-total_hari_input = jumlah_hari_lama + jumlah_hari_baru
-
-# ============================================
-# TOGGLE BASIS PERHITUNGAN  ⭐ BARU
-# ============================================
-st.markdown("### ⚙️ Basis Perhitungan Total Hari")
-
-basis = st.radio(
-    "Pilih basis pembagi proporsi:",
-    options=[
-        "Total hari input (Hari Lama + Hari Baru)",
-        "Hari kalender bulan berjalan (28/29/30/31)"
-    ],
-    index=0,
-    help=(
-        "• **Total hari input** → Tunker dibayar PENUH, hanya di-split antar grade "
-        "(tidak ada potongan untuk hari absen).\n\n"
-        "• **Hari kalender bulan** → Tunker dipotong proporsional untuk hari yang tidak masuk."
-    )
+# ⭐ Total hari = mengikuti Star-ASN (input manual)
+jumlah_total_hari = st.number_input(
+    "Jumlah Total Hari (sesuai Star-ASN)",
+    min_value=1,
+    max_value=31,
+    value=jumlah_hari_lama + jumlah_hari_baru,
+    step=1,
+    help="Total hari yang tercatat di Star-ASN pada bulan berjalan. "
+         "Biasanya = Hari Lama + Hari Baru, tetapi bisa berbeda jika ada hari tidak masuk."
 )
 
-if basis == "Total hari input (Hari Lama + Hari Baru)":
-    jumlah_total_hari = total_hari_input
-    st.caption(f"📅 Basis: **{jumlah_total_hari} hari** (dari input)")
-else:
-    jumlah_total_hari = st.number_input(
-        "Jumlah hari kalender bulan berjalan",
-        min_value=28,
-        max_value=31,
-        value=30,
-        step=1,
-        help="Februari: 28/29, April/Juni/September/November: 30, lainnya: 31"
-    )
-    st.caption(
-        f"📅 Basis: **{jumlah_total_hari} hari** kalender "
-        f"| Hari terhitung: **{total_hari_input} hari** "
-        f"| Hari tidak terhitung: **{jumlah_total_hari - total_hari_input} hari**"
-    )
+total_hari_input = jumlah_hari_lama + jumlah_hari_baru
+st.caption(f"📊 Hari Lama + Hari Baru = **{total_hari_input} hari** | Total Star-ASN = **{jumlah_total_hari} hari**")
 
 st.divider()
 
 # ============================================
-# VALIDASI KETAT  ⭐ DIPERBAIKI
+# VALIDASI KETAT
 # ============================================
 error_flag = False
 
-if total_hari_input == 0:
-    st.error("❌ Jumlah hari lama + hari baru tidak boleh 0.")
+if jumlah_total_hari == 0:
+    st.error("❌ Total hari Star-ASN tidak boleh 0.")
     error_flag = True
 
 if total_hari_input > jumlah_total_hari:
     st.error(
-        f"❌ Total hari input ({total_hari_input}) **melebihi** basis total hari "
+        f"❌ Hari Lama + Hari Baru ({total_hari_input}) **melebihi** Total Hari Star-ASN "
         f"({jumlah_total_hari}). Periksa kembali input Anda."
     )
     error_flag = True
 
-if basis == "Hari kalender bulan berjalan (28/29/30/31)" and total_hari_input < jumlah_total_hari:
+if total_hari_input < jumlah_total_hari:
+    sisa = jumlah_total_hari - total_hari_input
     st.warning(
-        f"⚠️ Ada **{jumlah_total_hari - total_hari_input} hari** yang tidak terhitung "
-        f"(tidak masuk / belum diinput). Tunker akan **dipotong proporsional**."
+        f"⚠️ Ada **{sisa} hari** yang tidak terhitung (tidak masuk / tidak dibayarkan). "
+        f"Tunker akan dipotong proporsional."
     )
 
 if error_flag:
@@ -169,7 +134,7 @@ st.subheader("📊 Hasil Perhitungan")
 
 tunker_lama = (jumlah_hari_lama / jumlah_total_hari) * nilai_grade_lama
 tunker_baru = (jumlah_hari_baru / jumlah_total_hari) * nilai_grade_baru
-total_tunker = tunter_lama if False else (tunker_lama + tunter_baru)  # fix typo
+total_tunker = tunker_lama + tunker_baru
 
 # ============================================
 # RINCIAN
@@ -205,19 +170,11 @@ st.dataframe(hasil_df, use_container_width=True, hide_index=True)
 st.markdown("### 💵 Total Tunker Diterima")
 st.success(f"## Rp {total_tunker:,.0f}")
 
-# Info potongan jika basis kalender
-if basis == "Hari kalender bulan berjalan (28/29/30/31)":
-    tunjangan_penuh = nilai_grade_lama + nilai_grade_baru  # referensi kasar
-    potongan_hari = jumlah_total_hari - total_hari_input
-    st.caption(
-        f"ℹ️ Basis kalender: {total_hari_input}/{jumlah_total_hari} hari terhitung. "
-        f"Terdapat **{potongan_hari} hari** yang tidak dibayarkan."
-    )
-
 # ============================================
 # PROPorsi
 # ============================================
 st.markdown("### 📈 Proporsi")
+
 pct_lama = (jumlah_hari_lama / jumlah_total_hari) * 100
 pct_baru = (jumlah_hari_baru / jumlah_total_hari) * 100
 pct_kosong = 100 - pct_lama - pct_baru
@@ -237,7 +194,7 @@ if pct_kosong > 0:
 # ============================================
 st.divider()
 st.caption(
-    "Rumus: Tunker = (Hari Lama / Total Hari × Tunjangan Grade Lama) + "
-    "(Hari Baru / Total Hari × Tunjangan Grade Baru)"
+    "Rumus: Tunker = (Hari Lama / Total Hari Star-ASN × Tunjangan Grade Lama) + "
+    "(Hari Baru / Total Hari Star-ASN × Tunjangan Grade Baru)"
 )
 st.caption("© Kalkulator Tunker Proporsional — Keuangan Kanwil Ditjenpas Babel — 2026")
