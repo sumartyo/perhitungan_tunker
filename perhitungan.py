@@ -7,7 +7,7 @@ from datetime import date
 # ============================================
 st.set_page_config(
     page_title="Kalkulator Tunker Proporsional",
-    page_icon="💰",
+    page_icon="",
     layout="centered"
 )
 
@@ -98,6 +98,7 @@ with col4:
 jumlah_total_hari = jumlah_hari_lama + jumlah_hari_baru
 
 # Validasi total hari
+st.caption("⚠️ Total hari harus sama dengan jumlah hari dalam aplikasi star-asn pada bulan berjalan (maksimal 31 hari).")
 st.caption(f"📅 Jumlah Total Hari: **{jumlah_total_hari} hari**")
 
 if jumlah_total_hari == 0:
@@ -174,4 +175,4 @@ st.caption(
     "Rumus: Tunker = (Hari Lama / Total Hari × Tunjangan Grade Lama) + "
     "(Hari Baru / Total Hari × Tunjangan Grade Baru)"
 )
-st.caption("© Kalkulator Tunker Proporsional - Streamlit App")
+st.caption("© Kalkulator Tunker Proporsional - Keuangan Kanwil Ditjenpas Babel - @2026")
