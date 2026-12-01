@@ -164,6 +164,20 @@ hasil_df = pd.DataFrame({
 
 st.dataframe(hasil_df, use_container_width=True, hide_index=True)
 
+
+# ===========================================
+# INPUT POTONGAN MANUAL (Opsional)
+st.markdown("### ⚙️ Input Potongan Manual (Opsional)")
+total_potongan = st.number_input(
+    "Masukkan total potongan (jika ada)",
+    min_value=0,
+    value=0,
+    step=10000,
+    help="Jika ada potongan manual (misal: sanksi, denda, dsb), masukkan jumlahnya di sini."
+)
+total_tunker -= total_potongan
+# ============================================
+
 # ============================================
 # TOTAL TUNKER
 # ============================================
