@@ -175,6 +175,10 @@ total_potongan = st.number_input(
     step=10000,
     help="Jika ada potongan manual (misal: sanksi, denda, dsb), masukkan jumlahnya di sini."
 )
+# tampilkan versi terformat
+st.caption(f" Nilai potongan: **Rp {total_potongan:,.0f}**". replace(",", "."))
+
+
 total_tunker -= total_potongan
 # ============================================
 
