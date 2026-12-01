@@ -61,7 +61,7 @@ st.divider()
 # ============================================
 # INPUT HARI
 # ============================================
-st.markdown("### 📅 Input Hari (sesuai Star-ASN)")
+st.markdown("### 📅 Input Hari (Jumlah hari sesuai data pada Star-ASN)")
 
 col3, col4 = st.columns(2)
 
